@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SITTA – Login</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=DM+Sans:wght@400;500;600&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="../css/login_style.css">
+</head>
+
+<body>
+
+    <!-- ===== LOGIN CARD ===== -->
+    <div class="card">
+        <div class="logo-wrap">
+            <div class="logo-badge">
+                <svg viewBox="0 0 24 24">
+                    <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+                </svg>
+                SITTA – Universitas Terbuka
+            </div>
+            <h1>Selamat <span>Datang</span></h1>
+            <p class="subtitle">Masuk ke sistem distribusi bahan ajar</p>
+        </div>
+
+        <!-- Pesan Alert -->
+        <div class="error-msg" id="errorMsg">
+            <span>⚠️</span>
+            <span>Email atau password yang Anda masukkan salah.</span>
+        </div>
+
+        <!-- Email field -->
+        <div class="field">
+            <label for="email">Email</label>
+            <div class="input-wrap">
+                <input type="email" id="email" placeholder="nama@ut.ac.id" autocomplete="username" />
+                <svg viewBox="0 0 24 24">
+                    <rect x="2" y="4" width="20" height="16" rx="2" />
+                    <path d="M2 7l10 7 10-7" />
+                </svg>
+            </div>
+        </div>
+
+        <!-- Password field -->
+        <div class="field">
+            <label for="password">Password</label>
+            <div class="input-wrap">
+                <input type="password" id="password" placeholder="••••••••" autocomplete="current-password" />
+                <svg viewBox="0 0 24 24">
+                    <rect x="3" y="11" width="18" height="11" rx="2" />
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                </svg>
+                <button class="toggle-pw" id="togglePw" type="button" title="Tampilkan password">
+                    <svg id="eyeIcon" viewBox="0 0 24 24">
+                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                        <circle cx="12" cy="12" r="3" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Lupa password -->
+        <button class="forgot" id="btnForgot">Lupa password?</button>
+
+        <!-- Login button -->
+        <button class="btn-login" id="btnLogin">Masuk</button>
+
+        <div class="divider">atau</div>
+
+        <div class="register-row">
+            Belum punya akun? <button class="btn-daftar" id="btnDaftar">Daftar sekarang</button>
+        </div>
+    </div>
+
+
+    <!-- ===== MODAL: LUPA PASSWORD ===== -->
+    <div class="modal-overlay" id="modalForgot">
+        <div class="modal">
+            <button class="modal-close" onclick="closeModal('modalForgot')">✕</button>
+            <h2>Lupa Password</h2>
+            <p>Masukkan email terdaftar Anda. Instruksi reset password akan dikirim oleh administrator.</p>
+            <div class="field">
+                <label for="forgotEmail">Email</label>
+                <div class="input-wrap">
+                    <input type="email" id="forgotEmail" placeholder="nama@ut.ac.id" />
+                    <svg viewBox="0 0 24 24">
+                        <rect x="2" y="4" width="20" height="16" rx="2" />
+                        <path d="M2 7l10 7 10-7" />
+                    </svg>
+                </div>
+            </div>
+            <button class="btn-modal gold" onclick="submitForgot()">Kirim Permintaan</button>
+
+            <!-- Success state (hidden by default) -->
+            <div class="modal-success" id="forgotSuccess" style="display:none;">
+                <div class="icon">✅</div>
+                <p style="margin-bottom:0;">Permintaan terkirim! Silakan hubungi administrator SITTA Anda.</p>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ===== MODAL: DAFTAR ===== -->
+    <div class="modal-overlay" id="modalDaftar">
+        <div class="modal">
+            <button class="modal-close" onclick="closeModal('modalDaftar')">✕</button>
+            <h2>Daftar Akun</h2>
+            <p>Pendaftaran akun SITTA hanya dapat dilakukan melalui administrator pusat. Hubungi tim UT untuk
+                mendapatkan akses.</p>
+            <div class="field">
+                <label for="daftarNama">Nama Lengkap</label>
+                <div class="input-wrap">
+                    <input type="text" id="daftarNama" placeholder="Nama sesuai identitas" />
+                    <svg viewBox="0 0 24 24">
+                        <circle cx="12" cy="8" r="4" />
+                        <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" />
+                    </svg>
+                </div>
+            </div>
+            <div class="field">
+                <label for="daftarEmail">Email Institusi</label>
+                <div class="input-wrap">
+                    <input type="email" id="daftarEmail" placeholder="nama@ut.ac.id" />
+                    <svg viewBox="0 0 24 24">
+                        <rect x="2" y="4" width="20" height="16" rx="2" />
+                        <path d="M2 7l10 7 10-7" />
+                    </svg>
+                </div>
+            </div>
+            <div class="field">
+                <label for="daftarLokasi">Unit / UPBJJ</label>
+                <div class="input-wrap">
+                    <input type="text" id="daftarLokasi" placeholder="cth: UPBJJ Jakarta" />
+                    <svg viewBox="0 0 24 24">
+                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                        <circle cx="12" cy="10" r="3" />
+                    </svg>
+                </div>
+            </div>
+            <button class="btn-modal gold" onclick="submitDaftar()">Kirim Permohonan</button>
+        </div>
+    </div>
+
+
+    <!-- ===== SCRIPT ===== -->
+    <script src="../js/data.js"></script>
+    <script src="../js/logic_login.js"></script>
+</body>
+
+</html>
